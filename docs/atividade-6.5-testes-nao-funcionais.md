@@ -8,7 +8,7 @@ Cada requisito não funcional do Documento de Visão ganhou uma forma de verific
 
 | Arquivo | O que verifica |
 |---|---|
-| `test/responsividade_test.dart` | RNF12: 6 telas em 4 larguras (360, 768, 1280 e 1920 px) sem estourar o layout e sem rolagem horizontal (24 testes, 1 ignorado: a home em 360 px, conferida à mão) |
+| `test/responsividade_test.dart` | RNF12: 6 telas em 4 larguras (360, 768, 1280 e 1920 px) sem estourar o layout e sem rolagem horizontal (24 testes; a home em 360 px ficou ignorada até ser conferida no navegador, e hoje passa) |
 | `test/contraste_test.dart` | RNF18: contraste mínimo de 4,5:1 (WCAG 2.1 AA) nos pares de texto e fundo da paleta (15 testes) |
 | `supabase/testes/desempenho.sql` | RNF16 (relatório de 12 meses em até 5 s) e a parte do banco do RNF08, com cerca de 8 mil reservas |
 | Este documento | Procedimentos e tabelas de resultado das medições manuais |
@@ -49,16 +49,16 @@ O `contraste_test.dart` calcula a razão de contraste da WCAG com as cores de `A
 | Chip "Reservado" (vermelho sobre vermelho claro) | 4,81 |
 | Chip "Bloqueado" (marrom sobre marrom claro) | 6,53 |
 
-### 3.2 Achados abaixo de 4,5:1
+### 3.2 Achados abaixo de 4,5:1 (corrigidos)
 
 Pelas cores definidas em `consulta_horarios_screen.dart` (texto na cor do estado, sobre o fundo da própria cor com 10% de opacidade):
 
-| Onde | Razão | Situação |
-|---|---|---|
-| Chip "Passou" (cinza) | 2,76 | Abaixo do AA. O WCAG dispensa componentes inativos, e o estado também vem escrito em texto, mas vale melhorar |
-| Chip "Sem preço" (laranja) | 3,34 | Abaixo do AA para texto pequeno |
+| Onde | Razão antes | Razão depois | Situação |
+|---|---|---|---|
+| Chip "Passou" (cinza) | 2,76 | 4,92 | Corrigido |
+| Chip "Sem preço" (laranja) | 3,34 | 4,74 | Corrigido |
 
-Sugestão: manter a cor do ponto e da borda e passar o texto desses dois estados para `AppColors.muted`, que dá 4,92 sobre o cinza claro e 4,74 sobre o laranja claro. Esses dois pares **não** estão no teste automatizado, porque hoje falhariam. Quando forem corrigidos, entram na lista de `contraste_test.dart`.
+Correção aplicada: a cor do estado ficou só na borda e no fundo do chip, e o texto desses dois estados passou para `AppColors.muted`. Os dois pares entraram em `contraste_test.dart`.
 
 ### 3.3 Área de toque
 
@@ -85,7 +85,7 @@ O app abre primeiro na home. Para o estouro da home não ser atribuído às outr
 
 Nos testes, o Flutter usa uma fonte mais larga que a real. Um estouro que aparece só em 360 px deve ser conferido no navegador (modo dispositivo, 360 px) antes de virar defeito.
 
-**Home em 360 px:** o teste automático acusou estouro e está ignorado (`skip`). A causa mais provável é a fonte de teste, mas isso não foi confirmado. É preciso abrir a home em 360 px no navegador: se estiver correta, o teste continua ignorado e o resultado fica registrado abaixo; se estourar, é defeito da home, e o `skip` sai depois da correção.
+**Home em 360 px:** o teste automático acusou estouro e ficou ignorado (`skip`) até a conferência no navegador. No Chrome, em modo dispositivo com 360 px, a home **também estourava**: a linha "AGENDA AO VIVO · AMERICA/SÃO PAULO" passava da tela e a barra da data não cabia por 18 px. Era defeito, não a fonte de teste. Correção: a linha quebra quando não cabe, a barra da data encolhe um pouco e o título do topo fica em uma linha. O `skip` foi removido e o teste passa.
 
 As telas de **preços, feriados e faturamento** têm tabelas e gráficos com rolagem horizontal própria, e são conferidas à mão:
 
@@ -95,7 +95,7 @@ As telas de **preços, feriados e faturamento** têm tabelas e gráficos com rol
 
 | Tela | 360 px | 768 px | 1280 px | 1920 px |
 |---|---|---|---|---|
-| Home | | n/a | n/a | n/a |
+| Home | ok depois da correção (estourava) | n/a | n/a | n/a |
 | Preços | | | | |
 | Feriados | | | | |
 | Faturamento | | | | |
@@ -174,7 +174,7 @@ O resultado esperado é uma lista vazia ou um erro de permissão, nunca nomes ou
 
 **0 erros no `flutter analyze`:** o `ci.yml` já roda `flutter analyze` em todo Pull Request, e qualquer aviso reprova.
 
-**Cobertura mínima de 70%:** ainda não era medida. Para medir:
+**Cobertura mínima de 70%:** medida em 29/11/2026: **84,4%** das linhas, acima da meta. Para medir de novo:
 
 ```powershell
 flutter test --coverage
@@ -193,8 +193,10 @@ Get-Content coverage/lcov.info | ForEach-Object {
 
 | Medição | Resultado | Meta | Data | Quem |
 |---|---|---|---|---|
-| Cobertura de linhas | | 70% | | |
-| `flutter analyze` | | 0 problemas | | |
+| Cobertura de linhas | 84,4% (3.066 de 3.634 linhas) | 70% | 29/11/2026 | Tharsos |
+| `flutter analyze` | 0 problemas | 0 problemas | 29/11/2026 | Tharsos |
+
+A cobertura é menor nos repositórios do Supabase (`lib/admin/*_repositorio.dart`, `lib/services/quadras_service.dart`), porque os testes do app usam versões falsas deles. As regras que eles chamam são cobertas pelos testes SQL de `supabase/testes/`.
 
 Se ficar abaixo de 70%, o relatório aponta quais arquivos têm menos cobertura, e a diferença vira item para o grupo. Uma verificação automática no CI pode ser combinada depois, quando a meta estiver atingida.
 
@@ -202,10 +204,9 @@ Se ficar abaixo de 70%, o relatório aponta quais arquivos têm menos cobertura,
 
 | N.º | Requisito | O que aconteceu | Quem avisou |
 |---|---|---|---|
-| 1 | RNF18 | Chip "Passou" com contraste de 2,76:1 | |
-| 2 | RNF18 | Chip "Sem preço" com contraste de 3,34:1 | |
-| 3 | RNF12 | Home em 360 px: o teste automático acusou estouro (causa provável: fonte de teste). Conferir no navegador | |
-| | | | |
+| 1 | RNF18 | Chip "Passou" com contraste de 2,76:1. Corrigido (4,92:1) | Teste automatizado |
+| 2 | RNF18 | Chip "Sem preço" com contraste de 3,34:1. Corrigido (4,74:1) | Teste automatizado |
+| 3 | RNF12 | Home em 360 px estourava também no navegador. Corrigido; o teste voltou a valer | Teste automatizado |
 
 ## 11. Como conferir
 

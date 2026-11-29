@@ -215,7 +215,7 @@ Ele serve de base para as outras tasks da frente de qualidade:
 | CT-RNF14-01 | RNF14 | Backup diário do banco | Retenção de 30 dias e teste de restauração mensal | Média | `.github/workflows/backup.yml`<br>`.github/workflows/restauracao.yml`<br>manual: execuções na aba Actions (seção 7 da 6.5) |
 | CT-RNF15-01 | RNF15 | Datas, horas e valores | Fuso America/Sao_Paulo, interface em pt-BR e valores no formato R$ 0,00 | Média | `fuso_test.dart` ("é sempre UTC−3…")<br>`fuso_test.dart` ("moeda e data no formato brasileiro…") |
 | CT-RNF16-01 | RNF16 | Relatório de 12 meses | Gerado em até 5 segundos | Média | `supabase/testes/desempenho.sql` ("CT-RNF16-01…")<br>manual: tempo na tela (seção 5 da 6.5) |
-| CT-RNF17-01 | RNF17 | Rodar flutter test --coverage e flutter analyze | Cobertura mínima de 70% e 0 erros no analyze | Média | `.github/workflows/ci.yml` ("flutter analyze…")<br>manual: cobertura com flutter test --coverage (seção 9 da 6.5) |
+| CT-RNF17-01 | RNF17 | Rodar flutter test --coverage e flutter analyze | Cobertura mínima de 70% e 0 erros no analyze | Média | `.github/workflows/ci.yml` ("flutter analyze…")<br>cobertura medida: 84,4% (seção 9 da 6.5) |
 | CT-RNF18-01 | RNF18 | Contraste das cores e tamanho dos botões | Contraste WCAG 2.1 AA e áreas de toque de pelo menos 48x48 px | Média | `contraste_test.dart` ("contraste de pelo menos 4,5:1…")<br>manual: área de toque e Lighthouse (seção 3 da 6.5) |
 
 ## 6. Matriz de rastreabilidade
@@ -288,9 +288,9 @@ Todos os RF de RF01 a RF23 e os 12 RNF do Documento de Visão têm pelo menos um
 1. **Rótulos trocados nos testes de reserva.** O `reserva_test.dart` chama o teste da reserva válida de "(H1)", mas no Documento de Visão a consulta é H1, a reserva é H2 e o limite diário é H10. Vale renomear para o rastreio bater com este documento.
 2. **RNF fora do documento.** O código e a documentação citam RNF06 (log de cancelamento) e RNF07 (valor congelado na reserva), que não estão na tabela da seção 5 do Documento de Visão. Os dois comportamentos têm casos aqui (CT-H3-09 e CT-H4-10), mas o documento precisa ser atualizado.
 3. **Premissa em aberto.** O Documento de Visão ainda traz "Há um único usuário administrador [Validar com o grupo]". O teste de aceitação (6.7) conta com um só proprietário.
-4. **Responsividade ampliada na 6.5.** O RNF12 pede de 360 px a 1920 px, e os testes de cada tela usavam só 360 px. O `responsividade_test.dart` passou a conferir 6 telas em 4 larguras; as telas de preços, feriados e faturamento são conferidas à mão. A home em 360 px está ignorada no teste automático até ser conferida no navegador (a fonte de teste é mais larga que a real).
-5. **Cobertura de testes ainda sem número.** O RNF17 pede cobertura mínima de 70%. O `flutter analyze` já é verificado no CI, mas a cobertura só passa a ser medida com `flutter test --coverage` (procedimento na seção 9 da 6.5).
-6. **Contraste abaixo do mínimo em dois estados.** Os chips "Passou" (2,76:1) e "Sem preço" (3,34:1) ficam abaixo de 4,5:1 (RNF18). Detalhes e sugestão na seção 3 da 6.5.
+4. **Responsividade ampliada na 6.5.** O RNF12 pede de 360 px a 1920 px, e os testes de cada tela usavam só 360 px. O `responsividade_test.dart` passou a conferir 6 telas em 4 larguras; as telas de preços, feriados e faturamento são conferidas à mão. A home em 360 px também estourava no navegador; foi corrigida e o teste voltou a valer.
+5. **Cobertura medida.** O RNF17 pede cobertura mínima de 70%. Medida com `flutter test --coverage` em 29/11/2026: 84,4% das linhas (seção 9 da 6.5). O `flutter analyze` é verificado no CI.
+6. **Contraste corrigido em dois estados.** Os chips "Passou" (2,76:1) e "Sem preço" (3,34:1) ficavam abaixo de 4,5:1 (RNF18). O texto passou para a cor secundária (4,92:1 e 4,74:1) e os dois pares entraram no `contraste_test.dart` (seção 3 da 6.5).
 7. **Home sem teste, resolvido na 6.2.** A consulta pública não tinha teste de horários porque o `assinarOcupacoes` do `QuadrasService` não podia ser trocado por um falso. A 6.2 tornou o retorno opcional (`RealtimeChannel?`) e criou `consulta_horarios_test.dart`.
 
 ## 8. Como conferir
