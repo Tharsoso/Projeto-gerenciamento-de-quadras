@@ -218,6 +218,7 @@ Configuration** no Supabase.
 | Documento | Conteúdo |
 |---|---|
 | [docs/arquitetura.md](docs/arquitetura.md) | Arquitetura, modelo de dados, fluxo dos dados, segurança e erros |
+| [docs/Documentacao-Ace-Saibro.pdf](docs/Documentacao-Ace-Saibro.pdf) | Resumo da documentação em PDF (como rodar, arquitetura, dados, fluxos e testes) |
 | `docs/atividade-5.x-*.md` | Cada módulo do proprietário: regras, decisões e como conferir |
 | `docs/atividade-6.x-*.md` | Plano e resultados de teste: casos, testes automatizados, não funcionais e aceitação |
 | [docs/referencia/ace-saibro-reservas.html](docs/referencia/ace-saibro-reservas.html) | Protótipo visual de referência |
