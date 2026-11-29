@@ -156,7 +156,8 @@ class _FaturamentoPageState extends State<FaturamentoPage> {
                         style: AceEstilo.titulo.copyWith(fontSize: estreito ? 44 : 64)),
                     const SizedBox(height: 10),
                     const Text(
-                      'Resumo das locações confirmadas e canceladas no período.',
+                      'Resumo das locações confirmadas e canceladas no período. O faturamento soma só '
+                      'as confirmadas: as canceladas não entram no total.',
                       style: TextStyle(color: AceCores.apagado, fontSize: 15),
                     ),
                     const SizedBox(height: 22),
@@ -346,7 +347,7 @@ class _FaturamentoPageState extends State<FaturamentoPage> {
       ),
       _Indicador(
         chave: const Key('faturamento-canceladas'),
-        rotulo: 'Canceladas',
+        rotulo: 'Canceladas (fora do total)',
         valor: '${r.canceladas}',
         corValor: AceCores.vermelho,
       ),

@@ -527,6 +527,14 @@ class _NovoBloqueioState extends State<_NovoBloqueio> {
                       key: const Key('bloqueio-ajuda'),
                       style: const TextStyle(fontSize: 13, color: AceCores.apagado)),
                 ),
+                // Achado da aceitação (AC-H5-02): o proprietário procurou o horário reservado.
+                const Padding(
+                  padding: EdgeInsets.only(left: 4, top: 4),
+                  child: Text(
+                      'Horários com reserva não aparecem aqui. Para bloquear um deles, cancele '
+                      'antes a reserva em Reservas.',
+                      style: TextStyle(fontSize: 13, color: AceCores.apagado)),
+                ),
                 const SizedBox(height: 16),
                 const AceRotulo('Motivo (opcional)'),
                 TextField(
