@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -58,7 +59,12 @@ class _SemSupabase extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       home: const Scaffold(
-        body: Center(child: Text('Supabase não configurado (env.json).')),
+        // A dica de configuração só aparece para quem desenvolve (modo debug).
+        body: Center(
+          child: Text(kDebugMode
+              ? 'Supabase não configurado: rode com --dart-define-from-file=env.json.'
+              : 'O sistema de reservas está indisponível no momento. Tente mais tarde.'),
+        ),
       ),
     );
   }
