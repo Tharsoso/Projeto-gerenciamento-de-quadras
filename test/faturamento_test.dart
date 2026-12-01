@@ -267,6 +267,43 @@ void main() {
     expect(formatarReal(1470), 'R\$ 1.470,00');
     expect(formatarReal(1234567.5), 'R\$ 1.234.567,50');
   });
+
+  testWidgets('mostra o telefone filtrado e deixa tirar o filtro', (tester) async {
+    final repo = FaturamentoFalso(locacoes: locacoes);
+    await abrir(tester, repo);
+    final totalGeral = texto(tester, 'faturamento-total');
+
+    await tester.enterText(find.byKey(const Key('faturamento-telefone')), '(21) 98888-7777');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(find.text('Filtrando por (21) 98888-7777'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('faturamento-tirar-filtro')));
+    await tester.pumpAndSettle();
+
+    expect(repo.pedidos.last.$3, isNull);
+    expect(texto(tester, 'faturamento-total'), totalGeral);
+    expect(find.textContaining('Filtrando por'), findsNothing);
+    expect(tester.widget<TextField>(find.byKey(const Key('faturamento-telefone'))).controller!.text, '');
+  });
+
+  testWidgets('apagar o telefone do campo volta ao total geral', (tester) async {
+    final repo = FaturamentoFalso(locacoes: locacoes);
+    await abrir(tester, repo);
+    final totalGeral = texto(tester, 'faturamento-total');
+
+    await tester.enterText(find.byKey(const Key('faturamento-telefone')), '(21) 98888-7777');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(texto(tester, 'faturamento-total'), isNot(totalGeral));
+
+    await tester.enterText(find.byKey(const Key('faturamento-telefone')), '');
+    await tester.pumpAndSettle();
+
+    expect(repo.pedidos.last.$3, isNull);
+    expect(texto(tester, 'faturamento-total'), totalGeral);
+    expect(find.textContaining('Filtrando por'), findsNothing);
+  });
 }
 
 class _Logado extends ChangeNotifier implements Autenticacao {

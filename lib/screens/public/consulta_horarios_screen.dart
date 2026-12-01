@@ -141,8 +141,11 @@ class _ConsultaHorariosScreenState extends State<ConsultaHorariosScreen> {
                 }
                 if (snap.hasError) {
                   return SliverToBoxAdapter(
+                    // O erro técnico (PostgrestException, SocketException…) não vai
+                    // para o cliente: só uma mensagem fixa e o botão de tentar de novo.
                     child: _Erro(
-                      mensagem: snap.error.toString(),
+                      mensagem: 'Não foi possível carregar os horários. '
+                          'Verifique a internet e tente novamente.',
                       onTentar: _recarregar,
                     ),
                   );

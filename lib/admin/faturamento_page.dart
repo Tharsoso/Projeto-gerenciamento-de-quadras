@@ -212,6 +212,10 @@ class _FaturamentoPageState extends State<FaturamentoPage> {
               ),
             ),
             onSubmitted: _aplicarTelefone,
+            // Campo apagado = sem filtro. Sem isso, o total de um cliente parecia o geral.
+            onChanged: (t) {
+              if (t.trim().isEmpty && _telefoneAplicado != null) _aplicarTelefone('');
+            },
           ),
         ],
       ),
@@ -224,16 +228,31 @@ class _FaturamentoPageState extends State<FaturamentoPage> {
         border: Border.all(color: AceCores.linha),
         borderRadius: BorderRadius.circular(26),
       ),
-      child: LayoutBuilder(
-        builder: (context, c) {
-          final colunas = c.maxWidth > 760 ? 3 : 1;
-          final largura = (c.maxWidth - 12 * (colunas - 1)) / colunas;
-          return Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [for (final campo in campos) SizedBox(width: largura, child: campo)],
-          );
-        },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          LayoutBuilder(
+            builder: (context, c) {
+              final colunas = c.maxWidth > 760 ? 3 : 1;
+              final largura = (c.maxWidth - 12 * (colunas - 1)) / colunas;
+              return Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [for (final campo in campos) SizedBox(width: largura, child: campo)],
+              );
+            },
+          ),
+          if (_telefoneAplicado case final tel?) ...[
+            const SizedBox(height: 12),
+            _FiltroTelefone(
+              telefone: mascararTelefone(tel),
+              aoTirar: () {
+                _telefone.clear();
+                _aplicarTelefone('');
+              },
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -697,4 +716,38 @@ class _TabelaDias extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Mostra que o resumo é só de um telefone e deixa voltar ao total geral.
+class _FiltroTelefone extends StatelessWidget {
+  const _FiltroTelefone({required this.telefone, required this.aoTirar});
+
+  final String telefone;
+  final VoidCallback aoTirar;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.only(left: 14),
+        decoration: BoxDecoration(
+          color: AceCores.verdeClaro,
+          borderRadius: BorderRadius.circular(99),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.filter_alt_outlined, size: 18, color: AceCores.verde),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text('Filtrando por $telefone',
+                  style: const TextStyle(fontWeight: FontWeight.w600, color: AceCores.verde)),
+            ),
+            IconButton(
+              key: const Key('faturamento-tirar-filtro'),
+              tooltip: 'Tirar o filtro de telefone',
+              icon: const Icon(Icons.close, size: 18, color: AceCores.verde),
+              onPressed: aoTirar,
+            ),
+          ],
+        ),
+      );
 }

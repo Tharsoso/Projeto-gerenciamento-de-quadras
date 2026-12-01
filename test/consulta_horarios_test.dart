@@ -244,4 +244,17 @@ void main() {
 
     expect(find.text('LOGIN'), findsOneWidget);
   });
+
+  testWidgets('falha na consulta não mostra o erro técnico ao cliente (CT-H1-08)', (tester) async {
+    final servico = QuadrasServiceFalso(
+        (dia) async => throw Exception('PostgrestException(message: falha interna, code: 42P01)'));
+
+    await abrir(tester, servico);
+
+    expect(find.text('Erro ao carregar'), findsOneWidget);
+    expect(find.textContaining('Exception'), findsNothing);
+    expect(find.textContaining('42P01'), findsNothing);
+    expect(find.text('Não foi possível carregar os horários. Verifique a internet e tente novamente.'),
+        findsOneWidget);
+  });
 }
