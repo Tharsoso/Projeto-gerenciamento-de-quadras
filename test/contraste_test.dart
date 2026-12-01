@@ -7,8 +7,8 @@ import 'package:gqt/app_theme.dart';
 /// (WCAG 2.1 nível AA). A conta é a da própria WCAG, feita com a luminância das cores da
 /// paleta (`AppColors`).
 ///
-/// Aqui estão os pares de texto e fundo que **passam** e que não podem piorar. Os pares que
-/// ficam abaixo de 4,5:1 estão listados em docs/atividade-6.5-testes-nao-funcionais.md.
+/// Aqui estão os pares de texto e fundo da paleta, que não podem ficar abaixo de 4,5:1. Os
+/// chips "Passou" e "Sem preço" entraram depois da correção do texto (seção 3.2 da 6.5).
 
 const minimoTextoNormal = 4.5;
 
@@ -44,6 +44,9 @@ void main() {
     'branco sobre o vermelho': (AppColors.bg, AppColors.red),
     'chip "Reservado" (vermelho sobre vermelho claro)': (AppColors.red, _fundoDoChip(AppColors.red)),
     'chip "Bloqueado" (marrom sobre marrom claro)': (AppColors.brown, _fundoDoChip(AppColors.brown)),
+    'chip "Passou" (texto secundário sobre cinza claro)': (AppColors.muted, _fundoDoChip(AppColors.gray)),
+    'chip "Sem preço" (texto secundário sobre laranja claro)':
+        (AppColors.muted, _fundoDoChip(AppColors.orange)),
   };
 
   for (final par in pares.entries) {

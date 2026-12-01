@@ -202,8 +202,11 @@ class _AppBar extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                // Uma linha só: a barra tem altura fixa de 72 px (RNF12).
                 Text(
                   'Reserva de quadras',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: AppTheme.display(
                     size: 22,
                     letterSpacing: 1,
@@ -213,6 +216,8 @@ class _AppBar extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   'ACE SAIBRO · AO VIVO',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: AppTheme.mono(
                     size: 10,
                     color: AppColors.muted,
@@ -260,12 +265,15 @@ class _Hero extends StatelessWidget {
                   children: [
                     const _PulseDot(),
                     const SizedBox(width: 10),
-                    Text(
-                      'AGENDA AO VIVO · AMERICA/SÃO PAULO',
-                      style: AppTheme.mono(
-                        size: 12,
-                        color: AppColors.green,
-                        letterSpacing: 2.4,
+                    // Flexible: em 360 px o texto quebra a linha em vez de estourar (RNF12).
+                    Flexible(
+                      child: Text(
+                        'AGENDA AO VIVO · AMERICA/SÃO PAULO',
+                        style: AppTheme.mono(
+                          size: 12,
+                          color: AppColors.green,
+                          letterSpacing: 2.4,
+                        ),
                       ),
                     ),
                   ],
@@ -687,47 +695,51 @@ class _DateBar extends StatelessWidget {
         alignment: WrapAlignment.spaceBetween,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _Arrow(icon: '‹', onTap: isPast ? null : onPrev),
-              const SizedBox(width: 10),
-              Text(
-                dia.day.toString().padLeft(2, '0'),
-                style: AppTheme.display(
-                  size: 96,
-                  color: AppColors.ball,
-                  height: 0.8,
+          // Em 360 px a data não cabe por 18 px: encolhe em vez de estourar (RNF12).
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _Arrow(icon: '‹', onTap: isPast ? null : onPrev),
+                const SizedBox(width: 10),
+                Text(
+                  dia.day.toString().padLeft(2, '0'),
+                  style: AppTheme.display(
+                    size: 96,
+                    color: AppColors.ball,
+                    height: 0.8,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    diaSemana,
-                    style: AppTheme.display(
-                      size: 36,
-                      color: Colors.white,
-                      letterSpacing: 1.5,
-                      height: 1,
+                const SizedBox(width: 12),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      diaSemana,
+                      style: AppTheme.display(
+                        size: 36,
+                        color: Colors.white,
+                        letterSpacing: 1.5,
+                        height: 1,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '$mes ${dia.year}',
-                    style: AppTheme.mono(
-                      size: 12,
-                      color: Colors.white.withValues(alpha: 0.7),
-                      letterSpacing: 2,
+                    const SizedBox(height: 2),
+                    Text(
+                      '$mes ${dia.year}',
+                      style: AppTheme.mono(
+                        size: 12,
+                        color: Colors.white.withValues(alpha: 0.7),
+                        letterSpacing: 2,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(width: 10),
-              _Arrow(icon: '›', onTap: onNext),
-            ],
+                  ],
+                ),
+                const SizedBox(width: 10),
+                _Arrow(icon: '›', onTap: onNext),
+              ],
+            ),
           ),
           Row(
             mainAxisSize: MainAxisSize.min,
@@ -960,6 +972,9 @@ class _SlotChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cfg = _config(slot.status);
+    // Cinza e laranja ficam só na borda e no fundo: como texto não chegam a 4,5:1 (RNF18).
+    final corTexto =
+        slot.status == 'passado' || slot.status == 'sem_preco' ? AppColors.muted : cfg.$1;
     final preco = slot.valor != null
         ? formatarReal(slot.valor!)
         : '—';
@@ -1010,7 +1025,7 @@ class _SlotChip extends StatelessWidget {
                 slot.horaInicio,
                 style: AppTheme.mono(
                   size: 17,
-                  color: isLivre ? Colors.white : cfg.$1,
+                  color: isLivre ? Colors.white : corTexto,
                   weight: FontWeight.w700,
                   letterSpacing: -0.4,
                 ),
@@ -1021,7 +1036,7 @@ class _SlotChip extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
-                  color: isLivre ? AppColors.ball : cfg.$1,
+                  color: isLivre ? AppColors.ball : corTexto,
                 ),
                 overflow: TextOverflow.ellipsis,
               ),

@@ -107,7 +107,9 @@ class _QuadrasPageState extends State<QuadrasPage> {
                     const Text('QUADRAS', style: AceEstilo.titulo),
                     const SizedBox(height: 10),
                     const Text(
-                      'Cadastre, edite ou inative quadras. Quadras inativas não aparecem para os clientes.',
+                      'Cadastre, edite ou inative quadras. Quadras inativas não aparecem para os clientes. '
+                      'Para tirar uma quadra de uso, abra "Editar" e desligue "Quadra ativa": ela não é '
+                      'excluída, para manter o histórico de reservas e o faturamento.',
                       style: TextStyle(color: AceCores.apagado, fontSize: 15),
                     ),
                     const SizedBox(height: 22),
@@ -385,7 +387,8 @@ class _FormularioQuadraState extends State<_FormularioQuadra> {
                 const Padding(
                   padding: EdgeInsets.only(top: 6),
                   child: Text(
-                    'Só é possível inativar se não houver reservas futuras nesta quadra.',
+                    'Só é possível inativar se não houver reservas futuras nesta quadra. A quadra '
+                    'não é excluída: o histórico de reservas e o faturamento continuam.',
                     style: TextStyle(fontSize: 13, color: AceCores.apagado),
                   ),
                 ),
