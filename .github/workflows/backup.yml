@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  issues: write # abrir uma issue quando o backup falhar
 
 concurrency:
   group: backup-banco
@@ -57,3 +58,22 @@ jobs:
           retention-days: 30
           compression-level: 0
           if-no-files-found: error
+
+      # O e-mail de falha do GitHub vai só para quem mexeu por último no cron, e o backup
+      # chegou a falhar 25 dias seguidos sem ninguém ver. Uma issue aparece para todos.
+      - name: Avisar a equipe se falhar
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titulo="Backup do banco falhou"
+          numero=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+                     --search "\"$titulo\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$numero" ]; then
+            gh issue comment "$numero" --repo "$GITHUB_REPOSITORY" \
+              --body "Falhou de novo em $(date -u +%Y-%m-%d): $EXECUCAO"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$titulo" \
+              --body "O backup diário falhou em $(date -u +%Y-%m-%d): $EXECUCAO. Veja o passo \"Gerar o backup cifrado\" e a seção 4 de docs/atividade-5.9-transversais.md. Feche esta issue quando o backup voltar a passar."
+          fi

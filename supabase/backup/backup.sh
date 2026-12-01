@@ -34,6 +34,9 @@ mkdir -p "$pasta" "$saida"
 # Uma transação só de leitura fica aberta enquanto os dumps rodam: contagens e dumps
 # veem exatamente os mesmos dados (pg_export_snapshot + pg_dump --snapshot).
 coproc PSQL { psql "$SUPABASE_DB_URL" -X -q -At -v ON_ERROR_STOP=1; }
+# O bash apaga PSQL_PID quando o psql termina; guardar já para o wait do fim.
+# shellcheck disable=SC2153  # PSQL_PID é criado pelo coproc acima
+pid_do_psql=$PSQL_PID
 enviar() { printf '%s\n' "$1" >&"${PSQL[1]}"; }
 ler_ate_fim() {
   local linha
@@ -59,6 +62,17 @@ enviar "select table_schema || '.' || table_name || '|' ||
         select '__FIM__';"
 ler_ate_fim > "$pasta/manifesto.txt"
 
+# Manifesto vazio ou incompleto = backup inútil (a restauração não teria o que conferir).
+# Esperado: 8 tabelas do public + auth.users e auth.identities, no formato esquema.tabela|linhas.
+if grep -Evq '^[a-z_]+\.[a-z_]+\|[0-9]+$' "$pasta/manifesto.txt" \
+   || (( $(wc -l < "$pasta/manifesto.txt") < 10 )) \
+   || ! grep -q '^public\.reservas|' "$pasta/manifesto.txt" \
+   || ! grep -q '^auth\.users|' "$pasta/manifesto.txt"; then
+  echo "::error::manifesto do backup vazio ou incompleto. Backup cancelado." >&2
+  sed 's/^/  /' "$pasta/manifesto.txt" >&2
+  exit 1
+fi
+
 # Permissões de anon/authenticated/service_role por objeto, para a restauração conferir.
 enviar "$(cat "$(dirname "$0")/permissoes.sql") select '__FIM__';"
 ler_ate_fim > "$pasta/permissoes.txt"
@@ -69,9 +83,13 @@ pg_dump "$SUPABASE_DB_URL" --snapshot="$snapshot" --format=custom --no-owner \
   --table=auth.users --table=auth.identities --file="$pasta/auth.dump"
 
 enviar "commit; \\q"
-wait "$PSQL_PID" 2>/dev/null || true
+# Se o psql terminar com erro (ex.: o commit falhou), o backup não é confiável.
+wait "$pid_do_psql"
 
-tar -czf - -C "$trabalho" "$nome" | age -r "$BACKUP_AGE_PUBLICA" > "$saida/$nome.tar.gz.age"
+# Grava num arquivo temporário e só renomeia no fim: nunca fica um .age pela metade
+# com o nome final.
+tar -czf - -C "$trabalho" "$nome" | age -r "$BACKUP_AGE_PUBLICA" > "$saida/$nome.tar.gz.age.tmp"
+mv "$saida/$nome.tar.gz.age.tmp" "$saida/$nome.tar.gz.age"
 cp "$pasta/manifesto.txt" "$saida/manifesto.txt"
 
 echo "Backup: $saida/$nome.tar.gz.age ($(du -h "$saida/$nome.tar.gz.age" | cut -f1))"

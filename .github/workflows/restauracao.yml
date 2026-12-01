@@ -11,6 +11,7 @@ on:
 permissions:
   contents: read
   actions: read # baixar o artefato do workflow de backup
+  issues: write # abrir uma issue quando a restauração falhar
 
 jobs:
   restaurar:
@@ -48,10 +49,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow backup.yml \
-                     --status success --limit 1 --json databaseId --jq '.[0].databaseId')
-          if [ -z "$run_id" ]; then
+          ultimo=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow backup.yml --branch main \
+                     --status success --limit 1 --json databaseId,createdAt \
+                     --jq '.[0] | "\(.databaseId) \(.createdAt)"')
+          if [ -z "$ultimo" ] || [ "$ultimo" = "null null" ]; then
             echo "::error::Nenhum backup com sucesso nos últimos 30 dias."
+            exit 1
+          fi
+          run_id=${ultimo%% *}
+          criado=${ultimo#* }
+          # O backup é diário: mais de 2 dias sem um bom quer dizer que ele está falhando.
+          horas=$(( ( $(date -u +%s) - $(date -u -d "$criado" +%s) ) / 3600 ))
+          if [ "$horas" -gt 48 ]; then
+            echo "::error::O backup com sucesso mais recente é de $criado ($horas h atrás). O backup diário está falhando."
             exit 1
           fi
           gh run download "$run_id" --repo "$GITHUB_REPOSITORY" \
@@ -74,3 +84,20 @@ jobs:
         env:
           DESTINO_URL: postgresql://supabase_admin:postgres@localhost:5432/postgres
         run: psql "$DESTINO_URL" -X -q -v ON_ERROR_STOP=1 -f supabase/testes/lgpd.sql
+
+      - name: Avisar a equipe se falhar
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titulo="Teste de restauração do backup falhou"
+          numero=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+                     --search "\"$titulo\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$numero" ]; then
+            gh issue comment "$numero" --repo "$GITHUB_REPOSITORY" \
+              --body "Falhou de novo em $(date -u +%Y-%m-%d): $EXECUCAO"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$titulo" \
+              --body "O teste de restauração falhou em $(date -u +%Y-%m-%d): $EXECUCAO. Sem ele, não há prova de que o backup abre. Feche esta issue quando ele voltar a passar."
+          fi

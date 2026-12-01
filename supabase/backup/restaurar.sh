@@ -24,6 +24,37 @@ arquivo=${2:?"uso: restaurar.sh teste|projeto-novo <arquivo.tar.gz.age>"}
 : "${DESTINO_URL:?defina DESTINO_URL (banco de destino)}"
 [[ "$modo" == teste || "$modo" == projeto-novo ]] || { echo "modo inválido: $modo" >&2; exit 2; }
 
+sql() { psql "$DESTINO_URL" -X -q -At -v ON_ERROR_STOP=1 -c "$1"; }
+
+# Host da URL de destino (sem usuário, senha, porta ou banco), para conferir e mostrar.
+destino_host() {
+  local resto=${DESTINO_URL#*://}
+  resto=${resto##*@}
+  resto=${resto%%[/?]*}
+  if [[ "$resto" == \[* ]]; then resto=${resto#\[}; resto=${resto%%]*}; else resto=${resto%%:*}; fi
+  printf '%s' "$resto"
+}
+
+# 0. Travas antes de qualquer escrita: o modo teste apaga auth.users e auth.identities
+#    do destino, e os dois modos esperam um banco vazio.
+host=$(destino_host)
+echo "Destino: host ${host:-?}, banco $(sql "select current_database();") (modo $modo)"
+if [[ "$modo" == teste && ! "$host" =~ ^(localhost|127\.0\.0\.1|::1)$
+      && "${CONFIRMO_DESTINO_DESCARTAVEL:-}" != sim ]]; then
+  echo "::error::modo teste com destino fora de localhost ($host). Ele apaga auth.users do destino." \
+       "Se o banco for mesmo descartável, rode com CONFIRMO_DESTINO_DESCARTAVEL=sim." >&2
+  exit 1
+fi
+if [[ $(sql "select to_regclass('public.reservas') is not null;") == t ]]; then
+  echo "::error::o destino já tem public.reservas. Restaure só num banco vazio." >&2
+  exit 1
+fi
+if [[ $(sql "select to_regclass('auth.users') is not null;") == t ]] \
+   && (( $(sql "select count(*) from auth.users;") > 0 )); then
+  echo "::error::o destino já tem usuários em auth.users. Restaure só num banco vazio." >&2
+  exit 1
+fi
+
 trabalho=$(mktemp -d)
 trap 'rm -rf "$trabalho"' EXIT
 
@@ -34,9 +65,17 @@ else
   age -d -i - "$arquivo" | tar -xzf - -C "$trabalho"
 fi
 pasta=$(find "$trabalho" -mindepth 1 -maxdepth 1 -type d | head -1)
+[[ -n "$pasta" ]] || { echo "::error::o arquivo não tem a pasta do backup." >&2; exit 1; }
 echo "Backup aberto: $(basename "$pasta")"
 
-sql() { psql "$DESTINO_URL" -X -q -At -v ON_ERROR_STOP=1 -c "$1"; }
+# O manifesto é a base das conferências: vazio ou malformado, a restauração "passaria"
+# sem conferir nada. Esperado: 8 tabelas do public + auth.users e auth.identities.
+if grep -Evq '^[a-z_]+\.[a-z_]+\|[0-9]+$' "$pasta/manifesto.txt" \
+   || (( $(wc -l < "$pasta/manifesto.txt") < 10 )) \
+   || ! grep -q '^public\.reservas|' "$pasta/manifesto.txt"; then
+  echo "::error::manifesto do backup vazio ou malformado." >&2
+  exit 1
+fi
 
 # 1. auth primeiro: log_cancelamentos.cancelado_por aponta para auth.users.
 if [[ "$modo" == teste ]]; then
@@ -83,6 +122,8 @@ fi
 falhas=0
 while IFS='|' read -r tabela esperado; do
   [[ -z "$tabela" ]] && continue
+  # O nome vai direto no SQL: só esquema.tabela com letras minúsculas e _.
+  [[ "$tabela" =~ ^[a-z_]+\.[a-z_]+$ ]] || { echo "::error::nome de tabela inválido: $tabela" >&2; exit 1; }
   atual=$(sql "select count(*) from $tabela;")
   if [[ "$atual" == "$esperado" ]]; then
     echo "  ok     $tabela: $atual"
