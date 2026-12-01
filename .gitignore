@@ -50,6 +50,8 @@ supabase/.temp/
 
 *.pdf
 *.docx
+# Documentação do projeto em PDF (exceção à regra acima)
+!docs/Documentacao-Ace-Saibro.pdf
 
 # Chaves locais (use env.example.json como modelo)
 env.json
