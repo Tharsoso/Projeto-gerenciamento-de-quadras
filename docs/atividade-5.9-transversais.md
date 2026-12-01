@@ -116,6 +116,11 @@ Use quando o banco de produção for perdido ou corrompido. Leva uns 10 minutos.
    senhas e tecle **Ctrl+D**. Ela não fica gravada em disco.
 4. O script restaura, roda a anonimização (L7), reagenda o pg_cron e mostra uma conferência.
    Ela só pode terminar com "Restauração conferida: tudo ok".
+
+   Antes de escrever qualquer coisa, o script mostra o host e o banco de destino e **recusa**
+   destino que já tenha `public.reservas` ou usuários em `auth.users`, e manifesto vazio ou
+   malformado. O modo `teste` (que apaga `auth.users` do destino) só aceita `localhost`;
+   para outro banco descartável, rode com `CONFIRMO_DESTINO_DESCARTAVEL=sim`.
 5. Trocar `SUPABASE_URL` e a chave publicável do app para os do projeto novo e publicar.
    Trocar também o secret `SUPABASE_DB_URL` do repositório.
 6. Em **Authentication → URL Configuration**, cadastrar de novo as URLs do app, porque as
