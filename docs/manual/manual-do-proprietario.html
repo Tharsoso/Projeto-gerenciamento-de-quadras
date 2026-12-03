@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Manual do Proprietário · Ace Saibro</title>
+<style>
+@page { size: A4; margin: 18mm 18mm 20mm; @bottom-right { content: counter(page); font: 9pt Arial, sans-serif; color: #587060; } @bottom-left { content: "Ace Saibro · Manual do Proprietário"; font: 9pt Arial, sans-serif; color: #587060; } }
+@page :first { @bottom-right { content: ""; } @bottom-left { content: ""; } }
+* { box-sizing: border-box; }
+body { font: 11pt/1.5 Arial, Helvetica, sans-serif; color: #0E1A10; margin: 0; }
+h1 { font-size: 22pt; line-height: 1.15; color: #1B5E20; margin: 0 0 8pt; break-before: page; break-after: avoid; }
+h2 { font-size: 13pt; margin: 14pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 7pt; }
+ol, ul { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin-bottom: 3pt; break-inside: avoid; }
+img { display: block; max-width: 100%; max-height: 92mm; margin: 8pt auto 10pt; border: 1px solid #DCE5DD; border-radius: 6px; break-inside: avoid; }
+img.menor { max-height: 70mm; }
+.nota { background: #E8F5E9; border-left: 4px solid #1B5E20; padding: 7pt 10pt; margin: 8pt 0; break-inside: avoid; }
+.cuidado { background: #FFF1DE; border-left: 4px solid #E65100; padding: 7pt 10pt; margin: 8pt 0; break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 10pt; }
+th { text-align: left; background: #0F3D14; color: #fff; padding: 5pt 7pt; }
+td { border-bottom: 1px solid #DCE5DD; padding: 5pt 7pt; vertical-align: top; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+.capa { height: 255mm; background: #0F3D14; color: #fff; padding: 32mm 20mm; border-radius: 8px; }
+.capa b { display: block; color: #D8F31A; font-size: 46pt; line-height: 1; }
+.capa .t { font-size: 26pt; line-height: 1.2; margin: 14mm 0 5mm; }
+.capa .r { margin-top: 70mm; font-size: 10pt; line-height: 1.6; color: #E8F5E9; }
+.linha { display: inline-block; border-bottom: 1px solid #587060; width: 95mm; height: 13pt; }
+.sumario td:last-child { color: #587060; }
+</style>
+</head>
+<body>
+<div class="capa">
+  <b>Ace Saibro</b>
+  <div class="t">Manual do Proprietário</div>
+  Como cuidar das quadras, dos preços e das reservas no dia a dia.
+  <div class="r">CSI405 – Gerência de Projetos de Software · UFOP · 2026/2<br>Atividade 7.1 · Dezembro de 2026<br>As telas deste manual usam dados fictícios.</div>
+</div>
+
+<h1>O que você encontra aqui</h1>
+<table class="sumario">
+<thead><tr><th>Capítulo</th><th>Use quando quiser</th></tr></thead>
+<tbody>
+<tr><td>1. Entrar e sair</td><td>Acessar o painel</td></tr>
+<tr><td>2. Primeira configuração</td><td>Deixar uma quadra pronta para receber reservas</td></tr>
+<tr><td>3. Quadras</td><td>Cadastrar, editar ou tirar uma quadra de uso</td></tr>
+<tr><td>4. Horários</td><td>Definir quando cada quadra abre e fecha</td></tr>
+<tr><td>5. Preços</td><td>Definir o valor da hora</td></tr>
+<tr><td>6. Feriados</td><td>Cobrar preço de fim de semana em um feriado</td></tr>
+<tr><td>7. Bloqueios</td><td>Fechar um horário para manutenção</td></tr>
+<tr><td>8. Reservas</td><td>Achar uma reserva ou cancelar</td></tr>
+<tr><td>9. Faturamento</td><td>Saber quanto entrou em um período</td></tr>
+<tr><td>10. O que o cliente vê</td><td>Explicar ao cliente como reservar</td></tr>
+<tr><td>11. Problemas comuns</td><td>Resolver um aviso ou uma dúvida</td></tr>
+</tbody></table>
+<h2>Seus dados de acesso</h2>
+<p>Endereço do sistema: <span class="linha"></span></p>
+<p>E-mail de acesso: <span class="linha"></span></p>
+<p>Contato de suporte: <span class="linha"></span></p>
+<div class="cuidado">Não anote a senha neste manual.</div>
+
+<h1>1. Entrar e sair</h1>
+<ol>
+<li>Abra o endereço do sistema no navegador (computador ou celular).</li>
+<li>Uma abertura animada aparece. Espere terminar ou toque em <b>Pular</b>.</li>
+<li>Toque no ícone de pessoa, no canto superior direito.</li>
+<li>Digite seu e-mail e sua senha e toque em <b>Entrar</b>.</li>
+</ol>
+<img class="menor" src="img/login.jpg" alt="Tela de entrada com os campos E-mail e Senha">
+<p>Para <b>sair</b>, toque no ícone de saída no canto superior direito do painel.</p>
+<div class="nota">Depois de <b>30 minutos sem uso</b>, o sistema sai sozinho e pede a senha de novo. É uma proteção para o caso de você esquecer a tela aberta.</div>
+<div class="cuidado"><b>Esqueceu a senha?</b> O sistema não tem a opção de recuperar senha pela tela. Fale com o suporte para cadastrar uma nova.</div>
+<h2>O painel</h2>
+<p>É a tela inicial depois de entrar. Cada cartão abre uma área, e a seta no canto superior esquerdo volta para cá.</p>
+<img class="menor" src="img/painel.jpg" alt="Painel com sete cartões: Quadras, Horários, Preços, Bloqueios, Reservas, Faturamento e Feriados">
+
+<h1>2. Primeira configuração</h1>
+<p>Para uma quadra nova aceitar reservas, siga esta ordem:</p>
+<ol>
+<li><b>Quadras:</b> cadastre a quadra (capítulo 3).</li>
+<li><b>Horários:</b> diga em que dias e horas ela abre (capítulo 4).</li>
+<li><b>Preços:</b> informe o valor da hora em dia útil e em fim de semana (capítulo 5).</li>
+<li><b>Feriados:</b> confira se os feriados da sua cidade estão cadastrados (capítulo 6).</li>
+<li>Abra a página pública e veja se os horários aparecem em <b>verde</b>, com o preço.</li>
+</ol>
+<div class="cuidado">Se pular o passo 2, a quadra não aparece para o cliente. Se pular o passo 3, os horários aparecem como <b>“Sem preço”</b> e ninguém consegue reservar.</div>
+
+<h1>3. Quadras</h1>
+<img class="menor" src="img/quadras.jpg" alt="Lista de quadras com o botão Editar em cada uma">
+<h2>Cadastrar</h2>
+<ol>
+<li>No painel, abra <b>Quadras</b> e toque em <b>Nova quadra</b>.</li>
+<li>Preencha o nome, o tipo de piso e, se quiser, a descrição.</li>
+<li>Toque em <b>Salvar</b>. Depois cadastre os horários e os preços dela.</li>
+</ol>
+<img class="menor" src="img/quadra_nova.jpg" alt="Formulário de nova quadra">
+<h2>Editar ou tirar de uso</h2>
+<p>Toque em <b>Editar</b> na quadra. Para tirá-la de uso, desligue <b>Quadra ativa</b> e salve: ela some para os clientes. Para voltar, ligue de novo.</p>
+<div class="nota">Quadras não são excluídas, para não perder o histórico e o faturamento. Uma quadra com <b>reservas futuras</b> não pode ser desativada: cancele essas reservas antes ou espere passarem.</div>
+
+<h1>4. Horários de funcionamento</h1>
+<img src="img/horarios.jpg" alt="Horários por dia da semana, com a chave Aberto ou Fechado">
+<ol>
+<li>No painel, abra <b>Horários</b> e encontre a quadra.</li>
+<li>Em cada dia, use a chave para escolher <b>Aberto</b> ou <b>Fechado</b>.</li>
+<li>Nos dias abertos, escolha a hora de abrir e a de fechar.</li>
+<li>Toque em <b>Salvar</b>, no fim da página. O botão mostra quantas quadras mudaram.</li>
+</ol>
+<div class="nota">Cada hora aberta vira um horário de reserva de 1 hora. Aberta das 07:00 às 22:00, o último horário é o das 21:00.</div>
+<div class="cuidado">Se houver reservas fora do novo horário, o sistema avisa antes de salvar. Se você escolher <b>Salvar mesmo assim</b>, elas <b>continuam valendo</b>. Horas novas ficam “Sem preço” até você cadastrar o valor.</div>
+
+<h1>5. Preços</h1>
+<p>Cada quadra tem duas tabelas: <b>Dia útil</b> (segunda a sexta) e <b>Fim de semana e feriado</b>.</p>
+<img src="img/precos.jpg" alt="Faixas de preço com início, fim e valor">
+<ol>
+<li>No painel, abra <b>Preços</b> e escolha a quadra e a tabela.</li>
+<li>Em cada faixa, informe início, fim e valor da hora. Exemplo: 07:00 às 18:00, R$ 60,00.</li>
+<li>Para outro valor em outro período, toque em <b>Adicionar faixa</b>. A lixeira remove uma faixa.</li>
+<li>Confira o quadro das horas: ele precisa dizer <b>“Faixas válidas”</b>.</li>
+<li>Toque em <b>Salvar</b> e repita na outra tabela.</li>
+</ol>
+<p>O botão de salvar só funciona quando nenhuma faixa se sobrepõe a outra e toda hora aberta tem preço.</p>
+<div class="nota">Mudar o preço <b>não altera</b> as reservas já feitas. Elas mantêm o valor do dia em que o cliente reservou.</div>
+
+<h1>6. Feriados</h1>
+<p>No feriado vale o preço de <b>fim de semana</b>, mesmo que caia em dia útil.</p>
+<img src="img/feriados.jpg" alt="Lista de feriados por ano">
+<ol>
+<li>No painel, abra <b>Feriados</b> e toque em <b>Novo feriado</b>.</li>
+<li>Escolha a data, escreva a descrição e toque em <b>Adicionar</b>.</li>
+</ol>
+<p>Para remover, toque na lixeira ao lado do feriado.</p>
+<div class="cuidado">A remoção é imediata, sem pedir confirmação. Feriado <b>não fecha</b> a quadra, só muda o preço. Para não receber reservas no dia, use os Bloqueios.</div>
+
+<h1>7. Bloqueios</h1>
+<p>Use para manutenção, aulas ou eventos. O horário bloqueado aparece em marrom e o cliente não consegue reservar.</p>
+<img src="img/bloqueios.jpg" alt="Lista de bloqueios com o botão Remover">
+<ol>
+<li>No painel, abra <b>Bloqueios</b> e toque em <b>Novo bloqueio</b>.</li>
+<li>Escolha a quadra, a data e a hora. O motivo é opcional.</li>
+<li>Toque em <b>Bloquear horário</b>.</li>
+</ol>
+<p>Cada bloqueio vale por 1 hora. Para fechar a manhã inteira, crie um para cada hora.</p>
+<p>Para liberar o horário, toque em <b>Remover</b>. A remoção é imediata.</p>
+<div class="nota">Só aparecem horários livres. Se já houver uma reserva, cancele-a primeiro (capítulo 8) e depois bloqueie.</div>
+
+<h1>8. Reservas</h1>
+<img src="img/reservas.jpg" alt="Lista de reservas com filtros e o botão Cancelar">
+<h2>Encontrar uma reserva</h2>
+<p>A tela abre com as reservas de 7 dias atrás até 14 dias à frente. Você pode filtrar por:</p>
+<ul>
+<li><b>De</b> e <b>Até:</b> o período;</li>
+<li><b>Quadra:</b> uma quadra ou todas, inclusive as inativas;</li>
+<li><b>Telefone ou nome:</b> digite números para buscar pelo telefone, ou letras para buscar pelo nome.</li>
+</ul>
+<p>O código (por exemplo, R0041) é o mesmo que o cliente recebeu ao reservar.</p>
+<h2>Cancelar uma reserva</h2>
+<ol>
+<li>Toque em <b>Cancelar</b> na reserva. No celular, é o ícone vermelho de calendário.</li>
+<li>Se quiser, escreva o motivo.</li>
+<li>Toque em <b>Cancelar reserva</b>. Para desistir, toque em <b>Manter reserva</b>.</li>
+</ol>
+<img src="img/cancelar.jpg" alt="Confirmação do cancelamento com o campo de motivo">
+<div class="cuidado">O cancelamento <b>não pode ser desfeito</b>, e o sistema <b>não avisa o cliente</b>. Ligue ou mande mensagem para ele.</div>
+<div class="nota">O horário fica livre na hora para outros clientes. O botão só aparece em reservas que ainda não terminaram, e o cancelamento fica registrado com data, hora e quem cancelou.</div>
+<h2>Dados dos clientes (LGPD)</h2>
+<p>Doze meses depois da data da reserva, o sistema apaga sozinho o nome, o telefone e o motivo do cancelamento. A reserva passa a mostrar <b>“Anonimizado (LGPD)”</b>. O valor continua no faturamento.</p>
+
+<h1>9. Faturamento</h1>
+<img src="img/faturamento.jpg" alt="Indicadores e gráfico de faturamento por dia">
+<ol>
+<li>No painel, abra <b>Faturamento</b>. A tela começa no dia 1º do mês e vai até hoje.</li>
+<li>Para outro período, mude <b>De</b> e <b>Até</b>.</li>
+<li>Para ver um só cliente, digite o telefone completo com DDD e toque na lupa.</li>
+</ol>
+<table>
+<thead><tr><th>Número</th><th>O que significa</th></tr></thead>
+<tbody>
+<tr><td>Locações confirmadas</td><td>Reservas do período que não foram canceladas</td></tr>
+<tr><td>Faturamento total</td><td>Soma do valor das confirmadas</td></tr>
+<tr><td>Canceladas (fora do total)</td><td>Quantas foram canceladas. Não entram na soma</td></tr>
+</tbody></table>
+<p>No gráfico, passe o mouse em uma coluna para ver o valor do dia, ou toque em <b>Ver como tabela</b>. Em períodos longos, ele mostra os últimos 62 dias, mas os totais valem para o período inteiro.</p>
+<div class="cuidado">O sistema não recebe pagamentos. O faturamento é a soma das reservas confirmadas pela data do jogo, inclusive as que ainda vão acontecer, e não o dinheiro já recebido.</div>
+
+<h1>10. O que o cliente vê</h1>
+<p>O cliente não precisa de cadastro nem de senha.</p>
+<img src="img/home.jpg" alt="Página pública com os horários de cada quadra">
+<ol>
+<li>Escolhe o dia, de hoje até 90 dias à frente pelo calendário.</li>
+<li>Toca em um horário verde.</li>
+<li>Informa nome e telefone com DDD e confirma.</li>
+<li>Recebe um código e pode enviar o comprovante pelo WhatsApp.</li>
+</ol>
+<table>
+<thead><tr><th>Na tela</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td>Verde, com preço</td><td>Livre para reservar</td></tr>
+<tr><td>Reservado</td><td>Outro cliente já reservou</td></tr>
+<tr><td>Bloqueado</td><td>Você bloqueou o horário</td></tr>
+<tr><td>Passou</td><td>O horário já começou ou terminou</td></tr>
+<tr><td>Sem preço</td><td>Falta cadastrar o preço dessa hora</td></tr>
+</tbody></table>
+<ul>
+<li>Cada telefone pode ter no máximo <b>2 reservas por dia</b>.</li>
+<li>A reserva vale mesmo que o cliente <b>não envie</b> o WhatsApp. Confira sempre pela tela Reservas.</li>
+<li>O cliente não cancela pelo sistema. Ele precisa falar com você.</li>
+<li>Os horários seguem o fuso de Brasília.</li>
+</ul>
+
+<h1>11. Problemas comuns</h1>
+<table>
+<thead><tr><th>O que aconteceu</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr><td>“E-mail ou senha inválidos”</td><td>Confira o e-mail e toque no olho para ver a senha digitada. Se esqueceu, fale com o suporte.</td></tr>
+<tr><td>“Sessão encerrada por inatividade” ou “Sua sessão expirou”</td><td>Entre de novo. O que não foi salvo precisa ser refeito.</td></tr>
+<tr><td>A quadra não aparece para o cliente</td><td>Veja se ela está ativa (cap. 3) e se abre naquele dia (cap. 4).</td></tr>
+<tr><td>O horário aparece como “Sem preço”</td><td>Complete as faixas da tabela daquele dia (cap. 5).</td></tr>
+<tr><td>Não consigo salvar os preços</td><td>Leia os avisos abaixo do quadro de horas: há faixa sobreposta, hora sem preço ou valor inválido.</td></tr>
+<tr><td>Não consigo desativar uma quadra</td><td>Ela tem reservas futuras. Cancele-as ou espere passarem.</td></tr>
+<tr><td>A hora que quero bloquear não aparece</td><td>Já existe reserva ou bloqueio, o horário passou ou a quadra está fechada.</td></tr>
+<tr><td>A reserva não tem o botão Cancelar</td><td>Ela já terminou ou já foi cancelada.</td></tr>
+<tr><td>Não encontro uma reserva</td><td>Aumente o período e limpe os outros filtros.</td></tr>
+<tr><td>O cliente recebeu “Limite de reservas atingido”</td><td>O telefone dele já tem 2 reservas nesse dia. É preciso escolher outra data.</td></tr>
+<tr><td>“Não foi possível conectar”</td><td>Verifique a internet e toque em <b>Tentar de novo</b>. Se continuar, fale com o suporte.</td></tr>
+</tbody></table>
+</body>
+</html>
