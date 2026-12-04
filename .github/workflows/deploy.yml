@@ -1,0 +1,66 @@
+name: Publicar no GitHub Pages
+
+# Atividade 7.2. Publica o site na `main`. Pré-requisitos (uma vez só, feitos por quem é dono
+# do repositório): Settings → Pages → Source = "GitHub Actions" e as chaves do Supabase em
+# Settings → Secrets and variables → Actions (ver README, seção Publicação).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Uma publicação por vez; a mais nova substitui a que ainda não terminou.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+          cache: true
+
+      - name: Instalar dependências
+        run: flutter pub get
+
+      - name: Montar o env.json
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          WHATSAPP_PROPRIETARIO: ${{ vars.WHATSAPP_PROPRIETARIO }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Cadastre os secrets SUPABASE_URL e SUPABASE_ANON_KEY (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          jq -n --arg u "$SUPABASE_URL" --arg k "$SUPABASE_ANON_KEY" --arg w "$WHATSAPP_PROPRIETARIO" \
+            '{SUPABASE_URL:$u, SUPABASE_ANON_KEY:$k, WHATSAPP_PROPRIETARIO:$w}' > env.json
+
+      - name: Gerar o site
+        run: |
+          flutter build web --release --dart-define-from-file=env.json \
+            --base-href "/${GITHUB_REPOSITORY#*/}/"
+
+      - name: Enviar o site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+      - name: Publicar
+        id: deploy
+        uses: actions/deploy-pages@v4
