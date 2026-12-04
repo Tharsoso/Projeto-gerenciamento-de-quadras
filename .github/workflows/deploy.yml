@@ -44,10 +44,21 @@ jobs:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           WHATSAPP_PROPRIETARIO: ${{ vars.WHATSAPP_PROPRIETARIO }}
         run: |
+          # Um Enter colado no fim do secret vira quebra de linha no valor, e o compilador do
+          # Flutter quebra com "Missing Dart entry point". Tira espaços e quebras das pontas.
+          limpar() { local v=$1; v=${v#"${v%%[![:space:]]*}"}; v=${v%"${v##*[![:space:]]}"}; printf '%s' "$v"; }
+          SUPABASE_URL=$(limpar "$SUPABASE_URL")
+          SUPABASE_ANON_KEY=$(limpar "$SUPABASE_ANON_KEY")
+          WHATSAPP_PROPRIETARIO=$(limpar "$WHATSAPP_PROPRIETARIO")
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
             echo "::error::Cadastre os secrets SUPABASE_URL e SUPABASE_ANON_KEY (Settings → Secrets and variables → Actions)."
             exit 1
           fi
+          for nome in SUPABASE_URL SUPABASE_ANON_KEY WHATSAPP_PROPRIETARIO; do
+            case "${!nome}" in
+              *[[:space:]]*) echo "::error::O valor de $nome tem espaço ou quebra de linha no meio. Cadastre de novo."; exit 1 ;;
+            esac
+          done
           jq -n --arg u "$SUPABASE_URL" --arg k "$SUPABASE_ANON_KEY" --arg w "$WHATSAPP_PROPRIETARIO" \
             '{SUPABASE_URL:$u, SUPABASE_ANON_KEY:$k, WHATSAPP_PROPRIETARIO:$w}' > env.json
 
