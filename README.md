@@ -208,7 +208,11 @@ flutter build web --release --dart-define-from-file=env.json \
 O resultado fica em `build/web/`. O `--base-href` precisa ser o caminho em que o site é
 servido (no GitHub Pages de um repositório, `/<nome-do-repositório>/`). As rotas usam `#`
 na URL (padrão do Flutter Web), então o GitHub Pages não precisa de nenhuma configuração
-extra. Este repositório ainda não tem um workflow de publicação: a publicação é manual.
+extra. Na `main`, o workflow `.github/workflows/deploy.yml` faz isso sozinho. Para ele funcionar, quem é
+dono do repositório precisa fazer uma vez: **Settings → Pages → Source = GitHub Actions** e cadastrar
+em **Settings → Secrets and variables → Actions** os secrets `SUPABASE_URL` e `SUPABASE_ANON_KEY`
+(e, se quiser, a variável `WHATSAPP_PROPRIETARIO`). O site fica em
+`https://<dono>.github.io/Projeto-gerenciamento-de-quadras/`.
 
 Depois de publicar num endereço novo, cadastre a URL em **Authentication → URL
 Configuration** no Supabase.
