@@ -11,6 +11,7 @@ Sistema web para reserva de quadras de tênis ("Ace Saibro"). Trabalho prático 
 
 Como o sistema funciona por dentro (camadas, banco, fluxo dos dados, segurança, CI e
 backup) está em **[docs/arquitetura.md](docs/arquitetura.md)**.
+Acesse o site em deploy usando: https://tharsoso.github.io/Projeto-gerenciamento-de-quadras/
 
 ## Equipe
 
